@@ -683,7 +683,7 @@ def hop(pool, restart, attempt=1):
     marks = log_mark()
     link = (f"roblox://experiences/start?placeId={pool.place}"
             f"&gameInstanceId={row['id']}")
-    subprocess.Popen(["/usr/bin/open", link])
+    subprocess.Popen(["/usr/bin/open", "-b", "com.roblox.RobloxPlayer", link])    # by name: an iOS Roblox (PlayCover) can own roblox:// links
     ms = (time.perf_counter() - t0) * 1000
     cold = restart or roblox_count() == 0
     threading.Thread(target=follow_up,
